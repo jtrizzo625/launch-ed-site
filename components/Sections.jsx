@@ -57,7 +57,7 @@ export function WhoFor() {
 export const problems = [
   {
     title: "The \"side projects\"",
-    body: "Self-directed, independent projects are both personally enriching for students and advantageous in the admissions process. For example, MIT's Maker Portfolio welcomes “engineering or crafting projects of your own design and making that are substantial, original, and technically creative.” Having led teams that took product ideas from prototype to eight-figure revenue at various companies, I coach students who are interested in creating a project of their own through the process, from brainstorming and building to launching and iterating. This could be a app, physical product, or business idea.",
+    body: "Self-directed, independent projects are both personally enriching for students and advantageous in the admissions process. For example, MIT's Maker Portfolio welcomes “engineering or crafting projects of your own design and making that are substantial, original, and technically creative.” Having led teams that took product ideas from prototype to eight-figure revenue at various companies, I coach students who are interested in creating a project of their own through the process, from brainstorming and building to launching and iterating. This could be an app, physical product, or business idea.",
   },
   {
     title: "The major decision",
