@@ -134,6 +134,7 @@ export const stages = [
       "Interview preparation",
       "Comparing financial aid offers",
       "Deferral, waitlist and final-decision support",
+      "Gap year planning and coaching",
     ],
   },
 ];
