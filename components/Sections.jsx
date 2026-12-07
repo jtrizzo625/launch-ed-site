@@ -203,9 +203,9 @@ export function AboutBlock({ label = "§01 — About James Rizzo" }) {
 }
 
 export const ventureSteps = [
-  ["Find a real problem", "Talk to the people who have it before building anything."],
-  ["Set the strategy", "Who this is for, what success looks like, and what to skip."],
-  ["Build the roadmap", "Milestones that fit around school, sports, and healthy rest."],
+  ["Find a real problem", "Conduct user research to uncover a real, painful problem"],
+  ["Set the strategy", "Define the market. Who is the target customer?"],
+  ["Build the roadmap", "Create concrete milestones that can be executed around school and extracurriculars."],
   ["Launch it", "Release a first version, find real users, and learn from them."],
   ["Tell the story", "Turn the build log into essays, activities and portfolios."],
 ];
