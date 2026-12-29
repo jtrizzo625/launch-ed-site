@@ -11,12 +11,11 @@ export function WebinarHero() {
     <section className="hero blueprint">
       <div className="wrap">
         <div className="hero-copy webinar-hero">
-          <span className="hero-tag">FREE WEBINAR · FOR FAMILIES OF 9TH–11TH GRADERS</span>
+          <span className="hero-tag">FREE WEBINAR · FOR FAMILIES OF 9TH–12TH GRADERS</span>
           <h1>Choosing a College and Major in the <em>Age of AI</em></h1>
           <div className="dim" aria-hidden="true">
-            <span className="tick" /><span className="rule" /><span className="val">9–11</span><span className="rule" /><span className="tick" />
+            <span className="tick" /><span className="rule" /><span className="val">9–12</span><span className="rule" /><span className="tick" />
           </div>
-          <p className="lede" style={{ maxWidth: 580 }}>A framework for families with teens</p>
           <div className="btn-row">
             <a href="#book" className="btn btn-primary">Register →</a>
           </div>
@@ -32,12 +31,12 @@ export function WhyThisMatters() {
       <div className="wrap">
         <div className="section-head webinar-why">
           <span className="label">§01 — Why this matters</span>
-          <h2>No one knows which careers will be &quot;safe&quot;</h2>
+          <h2>The future is uncertain</h2>
           <p className="lede">
-            AI is changing the job market quickly, and many families feel uncertain about which majors and careers will
-            still be &quot;safe&quot; in ten years. This free webinar is for families of 9th–11th grade students who want
-            a better approach than guessing at the next &quot;AI-proof&quot; job, taught by a college counselor who was
-            a hiring manager and product manager at various companies undergoing an AI transformation (Lyft, Headway).
+            How do we prepare our children for the reality of a rapidly changing economy? James Rizzo is a college
+            counselor and former hiring manager who saw AI transform entry level hiring firsthand at companies like
+            Lyft, Intuit and Headway. In this webinar, he&apos;ll equip parents with a clear framework for coaching
+            their kids through choosing colleges, majors, and intended careers.
           </p>
         </div>
       </div>
@@ -46,7 +45,7 @@ export function WhyThisMatters() {
 }
 
 const topics = [
-  "Why chasing today's \"safe\" major or career can backfire, and what the research says about the value of exploring before specializing",
+  "Why chasing today's trending \"safe\" major or career can backfire, and what the research says about the value of exploring before specializing",
   "How AI has made it cheaper and faster than ever for students to start things, and why that changes how they should explore careers",
   "A clear, easy to apply framework for exploring majors and careers",
   "Practical, low-cost ways to \"test\" a career in high school",
