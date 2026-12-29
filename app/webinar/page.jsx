@@ -9,7 +9,7 @@ import {
 
 const title = "Free Webinar: Choosing a College and Major in the Age of AI | Launch Educational Consulting";
 const description =
-  "A free webinar for families of 9th–11th graders: a framework for choosing a college, major and career when the economy is changing so quickly.";
+  "A free webinar for families of 9th–12th graders: a framework for choosing a college, major and career when the economy is changing so quickly.";
 
 export const metadata = {
   title: { absolute: title },
