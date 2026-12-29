@@ -1,7 +1,7 @@
 import { site } from "@/lib/site";
 
 export default function sitemap() {
-  return ["/", "/book"].map((path) => ({
+  return ["/", "/book", "/webinar"].map((path) => ({
     url: `${site.url}${path}`,
     lastModified: new Date(),
     changeFrequency: "monthly",
