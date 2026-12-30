@@ -83,6 +83,7 @@ export default function WebinarAvailability({ enabled, bookingUrl }) {
   const [slotTime, setSlotTime] = useState(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
   const [submitError, setSubmitError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
@@ -91,6 +92,7 @@ export default function WebinarAvailability({ enabled, bookingUrl }) {
   const stepRef = useRef(null);
   const nameRef = useRef(null);
   const emailRef = useRef(null);
+  const phoneRef = useRef(null);
 
   const selectedDay = dayKey ? days.find((day) => day.key === dayKey) : null;
   const selectedTime = selectedDay && slotTime ? selectedDay.times.find((time) => time.startTime === slotTime) : null;
@@ -145,6 +147,7 @@ export default function WebinarAvailability({ enabled, bookingUrl }) {
     setBooking(null);
     setName("");
     setEmail("");
+    setPhone("");
     setNotice(null);
     setSubmitError(null);
     setFieldErrors({});
@@ -167,6 +170,7 @@ export default function WebinarAvailability({ enabled, bookingUrl }) {
           startTime: selectedTime.startTime,
           name,
           email,
+          phone,
           timeZone: localTimeZone(),
         }),
       });
@@ -178,6 +182,7 @@ export default function WebinarAvailability({ enabled, bookingUrl }) {
           time: selectedTime,
           durationMinutes: data?.eventType?.durationMinutes || 60,
           email: email.trim(),
+          phone: phone.trim(),
           rescheduleUrl: result.invitee?.rescheduleUrl || null,
           cancelUrl: result.invitee?.cancelUrl || null,
         });
@@ -191,6 +196,7 @@ export default function WebinarAvailability({ enabled, bookingUrl }) {
         if (result.fields?.form) setSubmitError(result.fields.form);
         if (result.fields?.name) nameRef.current?.focus();
         else if (result.fields?.email) emailRef.current?.focus();
+        else if (result.fields?.phone) phoneRef.current?.focus();
         return;
       }
 
@@ -391,6 +397,34 @@ export default function WebinarAvailability({ enabled, bookingUrl }) {
                 </p>
               )}
             </div>
+            <div className="webinar-avail-field">
+              <label htmlFor="webinar-phone">Phone number (optional)</label>
+              <input
+                ref={phoneRef}
+                id="webinar-phone"
+                name="phone"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="(555) 123-4567"
+                value={phone}
+                onChange={(event) => {
+                  setPhone(event.target.value);
+                  clearFieldError("phone");
+                }}
+                aria-invalid={fieldErrors.phone ? "true" : undefined}
+                aria-describedby={fieldErrors.phone ? "webinar-phone-error" : "webinar-phone-hint"}
+              />
+              {fieldErrors.phone ? (
+                <p id="webinar-phone-error" className="webinar-avail-error">
+                  {fieldErrors.phone}
+                </p>
+              ) : (
+                <p id="webinar-phone-hint" className="webinar-avail-fine">
+                  For a text reminder before the session.
+                </p>
+              )}
+            </div>
             {submitError && (
               <p className="webinar-avail-alert" role="alert">
                 {submitError}
@@ -416,6 +450,11 @@ export default function WebinarAvailability({ enabled, bookingUrl }) {
           <p className="webinar-avail-done-note">
             A confirmation with the join link is on its way to {booking.email}.
           </p>
+          {booking.phone && (
+            <p className="webinar-avail-done-note">
+              Text reminder set for {booking.phone}.
+            </p>
+          )}
           <div className="webinar-avail-links">
             {booking.rescheduleUrl && (
               <a href={booking.rescheduleUrl} target="_blank" rel="noopener noreferrer">
