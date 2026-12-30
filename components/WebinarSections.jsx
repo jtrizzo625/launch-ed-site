@@ -1,98 +1,129 @@
-import Script from "next/script";
 import Link from "next/link";
 import { Headshot } from "@/components/Sections";
 import { site } from "@/lib/site";
+import WebinarBooking from "@/components/WebinarBooking";
 
-const calendlyUrl = "https://calendly.com/jamestrizzo/choosing-a-college-and-major-in-the-age-of-ai";
-const calendlyEmbedUrl = `${calendlyUrl}?hide_gdpr_banner=1&background_color=f3f5f7&text_color=1b2430&primary_color=b4521f`;
+const iconProps = {
+  className: "webinar-meta-icon",
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.5,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  "aria-hidden": true,
+};
 
 export function WebinarHero() {
   return (
-    <section className="hero blueprint">
-      <div className="wrap">
-        <div className="hero-copy webinar-hero">
-          <span className="hero-tag">FREE WEBINAR · FOR FAMILIES OF 9TH–12TH GRADERS</span>
+    <section className="hero webinar-hero blueprint">
+      <div className="wrap webinar-hero-grid">
+        <div className="webinar-hero-copy">
+          <span className="hero-tag">FREE LIVE WEBINAR · FOR FAMILIES OF 9TH–12TH GRADERS</span>
           <h1>Choosing a College and Major in the <em>Age of AI</em></h1>
-          <div className="dim" aria-hidden="true">
-            <span className="tick" /><span className="rule" /><span className="val">9–12</span><span className="rule" /><span className="tick" />
+          <p className="webinar-subhead">
+            No one knows which careers will be &quot;safe&quot; in ten years. In one hour, you&apos;ll learn simple,
+            effective ways to help your teen make choices amidst the uncertainty.
+          </p>
+          <ul className="webinar-meta">
+            <li>
+              <svg {...iconProps}><rect x="3" y="7" width="12" height="10" rx="1" /><path d="M15 10l6-3v10l-6-3z" /></svg>
+              <span>1 hour, live online</span>
+            </li>
+            <li>
+              <svg {...iconProps}><path d="M3 12l9-9h8v8l-9 9z" /><circle cx="16.5" cy="7.5" r="1" /></svg>
+              <span>Free</span>
+            </li>
+          </ul>
+          <div className="btn-row webinar-hero-cta" data-webinar-hero-cta="true">
+            <a href="#book" className="btn btn-primary">Save my free seat →</a>
           </div>
-          <div className="btn-row">
-            <a href="#book" className="btn btn-primary">Register →</a>
+          <div className="webinar-byline">
+            {site.headshot && (
+              <img
+                src={site.headshot}
+                alt="James Rizzo"
+                width="44"
+                height="44"
+                className="webinar-byline-photo"
+              />
+            )}
+            <p>Led by James Rizzo, college counselor and former hiring manager at Lyft, Intuit and Headway</p>
           </div>
+        </div>
+
+        <div id="book" className="webinar-book-card">
+          <span className="corner tl" aria-hidden="true" />
+          <span className="corner tr" aria-hidden="true" />
+          <span className="corner bl" aria-hidden="true" />
+          <span className="corner br" aria-hidden="true" />
+          <div className="webinar-book-head">
+            <h2>Pick a time</h2>
+            <p className="webinar-book-sub">
+              Times appear in your time zone. You&apos;ll get a confirmation email with the details.
+            </p>
+          </div>
+          <WebinarBooking />
         </div>
       </div>
     </section>
   );
 }
 
-export function WhyThisMatters() {
+const audience = [
+  "Your teen is deciding between majors or undecided",
+  "Your teen has too many ideas and can't pick one",
+  "You're worried about choosing a major or career that AI could make obsolete",
+];
+
+export function WebinarAudience() {
   return (
     <section className="section white">
       <div className="wrap">
-        <div className="section-head webinar-why">
-          <span className="label">§01 — Why this matters</span>
-          <h2>The future is uncertain</h2>
+        <div className="section-head webinar-audience-head">
+          <span className="label">§01 — Who it&apos;s for</span>
+          <h2>You don&apos;t need to predict the future</h2>
           <p className="lede">
-            How do we prepare our children for the reality of a rapidly changing economy? James Rizzo is a college
-            counselor and former hiring manager who saw AI transform entry level hiring firsthand at companies like
-            Lyft, Intuit and Headway. In this webinar, he&apos;ll equip parents with a clear framework for coaching
-            their kids through choosing colleges, majors, and intended careers.
+            &quot;Learn to code&quot; used to be the safe bet. Today, computer science and computer engineering
+            grads have some of the highest unemployment rates among recent college graduates. This isn&apos;t
+            another list of &quot;AI-proof&quot; majors. It&apos;s a method your teen can use now (and for the rest of
+            their life) to choose their field of study.
           </p>
+        </div>
+        <div className="webinar-fit">
+          <p className="webinar-fit-lead">This webinar is for you if:</p>
+          <ul className="spec webinar-fit-list">
+            {audience.map((item) => <li key={item}>{item}</li>)}
+          </ul>
         </div>
       </div>
     </section>
   );
 }
 
-const topics = [
-  "Why chasing today's trending \"safe\" major or career can backfire, and what the research says about the value of exploring before specializing",
-  "How AI has made it cheaper and faster than ever for students to start things, and why that changes how they should explore careers",
-  "A clear, easy to apply framework for exploring majors and careers",
-  "Practical, low-cost ways to \"test\" a career in high school",
-  "How real exploration can strengthen college applications and \"why this major\" essays",
-  "How to use the same framework to decide whether a four-year college, community college, a gap year, or the trades is the right next step",
-  "Simple changes in how families talk about the future that lower the pressure and keep students exploring",
+const learnItems = [
+  "Why chasing today's \"safe\" major can backfire",
+  "A simple framework for exploring majors and careers",
+  "Low-cost ways to test a career in high school, and how AI makes them easier",
+  "How real exploration can strengthen college applications",
+  "How to weigh a four-year college, community college, a gap year or the trades",
+  "How to talk about the future with less pressure at home",
 ];
 
-export function YoullLearn() {
+export function WebinarLearn() {
   return (
     <section className="section graph">
       <div className="wrap">
         <div className="section-head">
           <span className="label">§02 — What you&apos;ll learn</span>
-          <h2>You&apos;ll learn</h2>
+          <h2>In one hour, you&apos;ll learn</h2>
         </div>
-        <ul className="spec webinar-topics">
-          {topics.map((topic) => <li key={topic}>{topic}</li>)}
+        <ul className="spec webinar-learn-grid">
+          {learnItems.map((item) => <li key={item}>{item}</li>)}
         </ul>
-      </div>
-    </section>
-  );
-}
-
-export function SaveYourSeat() {
-  return (
-    <section id="book" className="section white">
-      <div className="wrap">
-        <div className="section-head">
-          <span className="label">§03 — Book</span>
-          <h2>Save your seat</h2>
-          <p className="lede">Pick a time below. You&apos;ll get a confirmation email with the details.</p>
+        <div className="btn-row webinar-learn-cta">
+          <a href="#book" className="btn btn-primary">Save my free seat →</a>
         </div>
-        <div className="webinar-booking">
-          <div className="webinar-calendly-frame" role="region" aria-label="Book a time for the webinar">
-            <div
-              className="calendly-inline-widget webinar-calendly"
-              data-url={calendlyEmbedUrl}
-              title="Book a time for the webinar"
-            />
-          </div>
-          <p className="webinar-calendly-help">
-            Trouble seeing the calendar?{" "}
-            <a href={calendlyUrl} target="_blank" rel="noopener">Open it in a new tab</a>.
-          </p>
-        </div>
-        <Script src="https://assets.calendly.com/assets/external/widget.js" strategy="lazyOnload" />
       </div>
     </section>
   );
@@ -100,33 +131,32 @@ export function SaveYourSeat() {
 
 export function Presenter() {
   return (
-    <section id="presenter" className="section graph">
+    <section id="presenter" className="section white">
       <div className="wrap about-grid">
         <Headshot />
         <div className="about-copy">
-          <span className="label">§05 — Presenter</span>
+          <span className="label">§03 — Presenter</span>
           <h2>About James Rizzo</h2>
           <div className="about-text">
             <p>
-              James Rizzo is an independent college counselor who has helped students get into schools like Stanford,
-              Duke, and several UCs. He is also a former group product manager and hiring manager at Lyft, Intuit, and
-              Headway. In those roles he sat on hiring committees, read hundreds of resumes from college students, and
-              has watched AI transform the workplace since 2022. He also volunteers as a career counselor with
-              TheJobForum, where he helps laid-off workers land their next job. He draws on what he&apos;s seen
-              firsthand in a fast-changing job market to help high schoolers find their way forward.
+              James Rizzo is an independent college counselor who has helped students get into schools like
+              Stanford, Duke, and several UCs. He is also a former hiring manager at Lyft, Intuit, and Headway,
+              where he sat on hiring committees and read hundreds of resumes from college students. He volunteers
+              as a career counselor with TheJobForum, where he helps laid-off workers land their next job.
             </p>
             <p>
               His work on college essay writing has been published in the{" "}
-              <a href={site.chronicleUrl}>San Francisco Chronicle</a> and featured on the MBA Waves podcast. He also
-              holds a certificate in college counseling from NACAC (the National Association for College Admission
-              Counseling), volunteers as a college counselor with ScholarMatch, and previously sat on the advisory
-              board of Junior Achievement Northern California.
+              <a href={site.chronicleUrl}>San Francisco Chronicle</a> and featured on the{" "}
+              <a href={site.mbaWavesUrl}>MBA Waves podcast</a>. He also holds a certificate in college counseling
+              from NACAC (the National Association for College Admission Counseling).
             </p>
           </div>
           <p className="presenter-contact">
             <span>James Rizzo · Independent College Counselor</span>
-            <span>
-              <Link href="/">launcheduconsulting.com</Link> · <a href={`mailto:${site.email}`}>{site.email}</a>
+            <span className="presenter-contact-links">
+              <Link href="/">launcheduconsulting.com</Link>
+              <span className="presenter-contact-sep" aria-hidden="true">·</span>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
             </span>
           </p>
         </div>
@@ -140,8 +170,9 @@ export function WebinarCTA() {
     <section className="cta blueprint">
       <div className="wrap">
         <span className="label">Next step</span>
-        <h2>Ready to learn how to explore majors and careers in the age of AI?</h2>
-        <a href="#book" className="btn btn-primary">Register →</a>
+        <h2>Help your teen take the first step</h2>
+        <p className="webinar-cta-meta">Free · 1 hour</p>
+        <a href="#book" className="btn btn-primary">Save my free seat →</a>
       </div>
     </section>
   );
