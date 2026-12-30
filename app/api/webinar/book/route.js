@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { CalendlyApiError, CalendlyConfigError, createInvitee } from "@/lib/calendly-api";
+import { toE164 } from "@/lib/phone";
 
 export const dynamic = "force-dynamic";
 
@@ -60,6 +61,15 @@ function validateBooking(body) {
   if (!email) fields.email = "Please enter your email.";
   else if (email.length > 254 || !EMAIL_PATTERN.test(email)) fields.email = "Please enter a valid email address.";
 
+  const rawPhone = typeof body.phone === "string" ? body.phone.trim() : "";
+  let phone = null;
+  if (rawPhone) {
+    phone = toE164(rawPhone);
+    if (!phone) {
+      fields.phone = "Please enter a valid phone number. Include your country code if it's not a US or Canadian number.";
+    }
+  }
+
   const timeZone = typeof body.timeZone === "string" ? body.timeZone.trim() : "";
   if (!isValidTimeZone(timeZone)) {
     fields.form = "We couldn't detect your time zone. Please reload the page and try again.";
@@ -77,7 +87,7 @@ function validateBooking(body) {
   }
 
   if (Object.keys(fields).length > 0) return { fields };
-  return { values: { name, email, timeZone, startTimeMs: startMs } };
+  return { values: { name, email, phone, timeZone, startTimeMs: startMs } };
 }
 
 function clientKeyFor(request) {
@@ -118,6 +128,12 @@ export async function POST(request) {
     }
     if (error instanceof CalendlyApiError) {
       console.error("[webinar/book] Calendly error:", error.status, error.message);
+      if ((error.status === 400 || error.status === 422) && /text_reminder_number|phone number/.test(error.details || "")) {
+        return NextResponse.json(
+          { status: "invalid", fields: { phone: "We couldn't use that phone number. Please check it and try again." } },
+          { status: 422 }
+        );
+      }
       const slotConflict = /start_time|not available|unavailable|already|capacity|invitees_remaining|taken|full/.test(
         error.details || ""
       );
