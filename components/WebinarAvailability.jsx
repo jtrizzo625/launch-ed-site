@@ -108,6 +108,15 @@ export default function WebinarAvailability({ enabled, bookingUrl }) {
     if (step === "time" || step === "details" || step === "done") stepRef.current?.focus();
   }, [step]);
 
+  function clearFieldError(field) {
+    setFieldErrors((previous) => {
+      if (!previous[field]) return previous;
+      const next = { ...previous };
+      delete next[field];
+      return next;
+    });
+  }
+
   function goToDay() {
     setStep("day");
     setSlotTime(null);
@@ -343,7 +352,10 @@ export default function WebinarAvailability({ enabled, bookingUrl }) {
                 autoComplete="name"
                 required
                 value={name}
-                onChange={(event) => setName(event.target.value)}
+                onChange={(event) => {
+                  setName(event.target.value);
+                  clearFieldError("name");
+                }}
                 aria-invalid={fieldErrors.name ? "true" : undefined}
                 aria-describedby={fieldErrors.name ? "webinar-name-error" : undefined}
               />
@@ -366,7 +378,10 @@ export default function WebinarAvailability({ enabled, bookingUrl }) {
                 spellCheck={false}
                 required
                 value={email}
-                onChange={(event) => setEmail(event.target.value)}
+                onChange={(event) => {
+                  setEmail(event.target.value);
+                  clearFieldError("email");
+                }}
                 aria-invalid={fieldErrors.email ? "true" : undefined}
                 aria-describedby={fieldErrors.email ? "webinar-email-error" : undefined}
               />
