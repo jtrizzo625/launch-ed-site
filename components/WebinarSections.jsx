@@ -3,9 +3,6 @@ import { Headshot } from "@/components/Sections";
 import { site } from "@/lib/site";
 import WebinarBooking from "@/components/WebinarBooking";
 
-// Edit the schedule in one place; it is reused in the hero and the closing section.
-export const SCHEDULE = "Tuesdays 7 PM PT or Saturdays 10 AM PT";
-
 const iconProps = {
   className: "webinar-meta-icon",
   viewBox: "0 0 24 24",
@@ -25,14 +22,10 @@ export function WebinarHero() {
           <span className="hero-tag">FREE LIVE WEBINAR · FOR FAMILIES OF 9TH–12TH GRADERS</span>
           <h1>Choosing a College and Major in the <em>Age of AI</em></h1>
           <p className="webinar-subhead">
-            No one knows which majors will be &quot;safe&quot; in ten years. In one hour, you&apos;ll learn a simple
-            way to help your teen choose anyway.
+            No one knows which careers will be &quot;safe&quot; in ten years. In one hour, you&apos;ll learn simple,
+            effective ways to help your teen make choices amidst the uncertainty.
           </p>
           <ul className="webinar-meta">
-            <li>
-              <svg {...iconProps}><rect x="3" y="5" width="18" height="16" rx="1" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
-              <span>{SCHEDULE}</span>
-            </li>
             <li>
               <svg {...iconProps}><rect x="3" y="7" width="12" height="10" rx="1" /><path d="M15 10l6-3v10l-6-3z" /></svg>
               <span>1 hour, live online</span>
@@ -92,9 +85,9 @@ export function WebinarAudience() {
           <h2>You don&apos;t need to predict the future</h2>
           <p className="lede">
             &quot;Learn to code&quot; used to be the safe bet. Today, computer science and computer engineering
-            grads have some of the highest unemployment rates among recent college graduates. So this isn&apos;t
-            another list of &quot;AI-proof&quot; majors. It&apos;s a method your teen can use now and for the rest of
-            their life.
+            grads have some of the highest unemployment rates among recent college graduates. This isn&apos;t
+            another list of &quot;AI-proof&quot; majors. It&apos;s a method your teen can use now (and for the rest of
+            their life) to choose their field of study.
           </p>
         </div>
         <div className="webinar-fit">
@@ -178,7 +171,7 @@ export function WebinarCTA() {
       <div className="wrap">
         <span className="label">Next step</span>
         <h2>Help your teen take the first step</h2>
-        <p className="webinar-cta-meta">Free · 1 hour · {SCHEDULE}</p>
+        <p className="webinar-cta-meta">Free · 1 hour</p>
         <a href="#book" className="btn btn-primary">Save my free seat →</a>
       </div>
     </section>
