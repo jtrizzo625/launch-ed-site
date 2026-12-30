@@ -126,11 +126,20 @@ export default function WebinarAvailability({ enabled, bookingUrl }) {
     setFieldErrors({});
   }
 
-  function goToTime(key) {
+  function selectDay(key) {
+    const day = days.find((entry) => entry.key === key);
+    if (!day) return;
     setDayKey(key);
-    setSlotTime(null);
     setNotice(null);
-    setStep("time");
+    setSubmitError(null);
+    setFieldErrors({});
+    if (day.times.length === 1) {
+      setSlotTime(day.times[0].startTime);
+      setStep("details");
+    } else {
+      setSlotTime(null);
+      setStep("time");
+    }
   }
 
   function goToDetails(time) {
@@ -272,7 +281,7 @@ export default function WebinarAvailability({ enabled, bookingUrl }) {
                 <button
                   type="button"
                   className="webinar-avail-row"
-                  onClick={() => goToTime(day.key)}
+                  onClick={() => selectDay(day.key)}
                   aria-label={`${day.fullLabel}, ${summarizeDayTimes(day)}`}
                 >
                   <span className="webinar-avail-row-copy">
@@ -331,13 +340,18 @@ export default function WebinarAvailability({ enabled, bookingUrl }) {
             type="button"
             className="webinar-avail-back"
             onClick={() => {
-              setStep("time");
               setSubmitError(null);
               setFieldErrors({});
+              if (selectedDay.times.length > 1) {
+                setStep("time");
+                setSlotTime(null);
+              } else {
+                goToDay();
+              }
             }}
           >
             <BackIcon />
-            {selectedDay.weekdayLong}
+            {selectedDay.times.length > 1 ? selectedDay.weekdayLong : "All dates"}
           </button>
           <div className="webinar-avail-summary">
             <p className="webinar-avail-summary-date" ref={stepRef} tabIndex={-1}>
