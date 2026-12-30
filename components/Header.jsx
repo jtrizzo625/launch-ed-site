@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const links = [
   { href: "/#for", label: "Who this is for" },
@@ -18,8 +21,11 @@ export function LogoMark() {
 }
 
 export default function Header() {
+  const pathname = usePathname();
+  const isWebinar = pathname === "/webinar" || pathname === "/webinar/";
+
   return (
-    <header className="site-header">
+    <header className={`site-header${isWebinar ? " webinar-header" : ""}`}>
       <div className="wrap header-inner">
         <Link href="/" className="logo" aria-label="Launch Educational Consulting home">
           <LogoMark />
@@ -28,21 +34,27 @@ export default function Header() {
             <span className="logo-sub">EDUCATIONAL_CONSULTING</span>
           </span>
         </Link>
-        <nav className="nav" aria-label="Main">
-          {links.map((l) => (
-            <Link key={l.href} href={l.href}>{l.label}</Link>
-          ))}
-          <Link href="/book" className="btn btn-primary">Book a consultation →</Link>
-        </nav>
-        <details className="mobile-nav">
-          <summary>Menu</summary>
-          <nav className="menu" aria-label="Mobile">
-            {links.map((l) => (
-              <Link key={l.href} href={l.href}>{l.label}</Link>
-            ))}
-            <Link href="/book">Book a consultation →</Link>
-          </nav>
-        </details>
+        {isWebinar ? (
+          <a href="#book" className="btn btn-primary webinar-header-cta">Save my free seat →</a>
+        ) : (
+          <>
+            <nav className="nav" aria-label="Main">
+              {links.map((l) => (
+                <Link key={l.href} href={l.href}>{l.label}</Link>
+              ))}
+              <Link href="/book" className="btn btn-primary">Book a consultation →</Link>
+            </nav>
+            <details className="mobile-nav">
+              <summary>Menu</summary>
+              <nav className="menu" aria-label="Mobile">
+                {links.map((l) => (
+                  <Link key={l.href} href={l.href}>{l.label}</Link>
+                ))}
+                <Link href="/book">Book a consultation →</Link>
+              </nav>
+            </details>
+          </>
+        )}
       </div>
     </header>
   );
